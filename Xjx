@@ -1,0 +1,37 @@
+_G.BoxFarm = true
+
+local player = game.Players.LocalPlayer
+local vim = game:GetService("VirtualInputManager")
+local postInteractDelay = 0.05
+
+local TakeBoxPos = Vector3.new(-23.70, 4.36, -456.97)
+local DropBoxPos = Vector3.new(49.30, 3.40, -473.44)
+
+local function pressKeyE()
+    vim:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+    task.wait(0.01)
+    vim:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+end
+
+task.spawn(function()
+    while _G.BoxFarm do
+        local char = player.Character or player.CharacterAdded:Wait()
+        local hrp = char:WaitForChild("HumanoidRootPart", 5)
+        
+        if hrp then
+            -- 1. Take Box
+            hrp.CFrame = CFrame.new(TakeBoxPos)
+            task.wait(0.05)
+            pressKeyE()
+            task.wait(postInteractDelay)
+            
+            -- 2. Drop Box
+            hrp.CFrame = CFrame.new(DropBoxPos)
+            task.wait(0.05)
+            pressKeyE()
+            task.wait(postInteractDelay)
+        else
+            task.wait(1)
+        end
+    end
+end)
